@@ -28,6 +28,16 @@ export const routes: Routes = [
         loadComponent: () => import('./features/home/home').then((m) => m.Home),
       },
       {
+        path: 'login',
+        title: 'Log in',
+        loadComponent: () => import('./features/auth/auth').then((m) => m.Auth),
+      },
+      {
+        path: 'users/:id',
+        title: 'Profile',
+        loadComponent: () => import('./features/user/user-page').then((m) => m.UserPage),
+      },
+      {
         path: 'history',
         title: 'History',
         loadComponent: () => import('./features/history/history').then((m) => m.History),

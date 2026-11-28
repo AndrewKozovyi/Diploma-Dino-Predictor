@@ -1,4 +1,4 @@
-import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
+import { HttpContextToken, HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { catchError, throwError } from 'rxjs';
 
@@ -6,6 +6,8 @@ import type { ProblemDetails } from '../../interfaces/core/problem-details';
 import { APP_CONFIG } from '../config/app-config';
 import { I18nService } from '../i18n/i18n.service';
 import { NotificationService } from '../notifications/notification.service';
+
+export const SILENT_ERRORS = new HttpContextToken(() => false);
 
 const describeError = (error: unknown, i18n: I18nService): string => {
   if (!(error instanceof HttpErrorResponse)) {
@@ -23,7 +25,7 @@ const describeError = (error: unknown, i18n: I18nService): string => {
 };
 
 export const errorInterceptor: HttpInterceptorFn = (request, next) => {
-  if (!request.url.startsWith(inject(APP_CONFIG).apiUrl)) {
+  if (!request.url.startsWith(inject(APP_CONFIG).apiUrl) || request.context.get(SILENT_ERRORS)) {
     return next(request);
   }
 

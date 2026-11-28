@@ -1,0 +1,28 @@
+<app-dialog size="compact" [heading]="'user.cropTitle' | t">
+  <div class="crop">
+    <image-cropper
+      class="cropper"
+      format="jpeg"
+      output="blob"
+      [imageFile]="file"
+      [aspectRatio]="1"
+      [roundCropper]="true"
+      [autoCrop]="false"
+      [resizeToWidth]="maxSide"
+      [onlyScaleDown]="true"
+      [cropperFrameAriaLabel]="'user.cropTitle' | t"
+      (cropperReady)="ready.set(true)"
+      (loadImageFailed)="failed()"
+    />
+    @if (!ready()) {
+      <app-dino-loader class="loader" />
+    }
+    <p class="hint">{{ 'user.cropHint' | t }}</p>
+    <div class="actions">
+      <button class="btn btn-secondary" type="button" (click)="ref.close()">{{ 'common.cancel' | t }}</button>
+      <button class="btn btn-primary" type="button" [disabled]="!ready() || pending()" (click)="save()">
+        {{ 'user.save' | t }}
+      </button>
+    </div>
+  </div>
+</app-dialog>

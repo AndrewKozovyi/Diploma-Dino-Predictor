@@ -1,0 +1,79 @@
+<section class="card filters" [class.filters-with-user]="!userId()" [attr.aria-label]="'history.filters.label' | t">
+  <app-select
+    [label]="'history.filters.type' | t"
+    [options]="typeOptions()"
+    [value]="type() ?? null"
+    (valueChange)="filter('type', $event)"
+  />
+  @if (!userId()) {
+    <div class="field">
+      <label for="history-user">{{ 'history.filters.user' | t }}</label>
+      <input
+        id="history-user"
+        type="search"
+        autocomplete="off"
+        [placeholder]="'history.filters.userPlaceholder' | t"
+        [value]="searchText()"
+        (input)="searchUser($any($event.target).value)"
+      />
+    </div>
+  }
+  <app-date-input
+    [label]="'history.filters.from' | t"
+    [value]="from() ?? null"
+    (valueChange)="filter('from', $event)"
+  />
+  <app-date-input [label]="'history.filters.to' | t" [value]="to() ?? null" (valueChange)="filter('to', $event)" />
+  <button class="btn btn-secondary" type="button" [disabled]="!filtered()" (click)="reset()">
+    {{ 'history.filters.reset' | t }}
+  </button>
+</section>
+
+<section
+  class="results"
+  [class.results-loading]="results.isLoading() && hasResult()"
+  [attr.aria-label]="label()"
+  [attr.aria-busy]="results.isLoading()"
+>
+  <app-data-grid
+    [rows]="items()"
+    [columns]="grid().columns"
+    [card]="grid().card"
+    [trackBy]="trackById"
+    [minRows]="minRows"
+    [label]="label()"
+    usePagination
+    [page]="page()"
+    [pageSize]="size()"
+    [pageSizes]="pageSizes"
+    [totalCount]="hasResult() ? count() : null"
+    (pageChange)="goToPage($event)"
+    (pageSizeChange)="setPageSize($event)"
+    [sort]="currentSort()"
+    (sortChange)="setSort($event)"
+    selectable
+    (rowSelect)="openDetails($event)"
+  >
+    @if (results.isLoading()) {
+      <app-dino-loader />
+    } @else if (results.error()) {
+      <app-empty-state icon="error" [heading]="'history.error' | t">
+        <button class="btn btn-secondary" type="button" (click)="results.reload()">{{ 'common.retry' | t }}</button>
+      </app-empty-state>
+    } @else if (filtered()) {
+      <app-empty-state icon="info" [heading]="'history.notFound.heading' | t">
+        <button class="btn btn-secondary" type="button" (click)="reset()">{{ 'history.filters.reset' | t }}</button>
+      </app-empty-state>
+    } @else if (userId() && !own()) {
+      <app-empty-state icon="image" [heading]="'history.empty.heading' | t" />
+    } @else {
+      <app-empty-state
+        icon="image"
+        [heading]="'history.empty.heading' | t"
+        [description]="'history.empty.description' | t"
+      >
+        <a class="btn btn-primary" routerLink="/">{{ 'history.empty.action' | t }}</a>
+      </app-empty-state>
+    }
+  </app-data-grid>
+</section>

@@ -1,0 +1,48 @@
+@if (session.user(); as me) {
+  @if (own()) {
+    <h1>{{ 'user.ownHeading' | t }}</h1>
+    <app-profile-editor [user]="me" />
+  }
+}
+
+@if (!own()) {
+  @if (profile.isLoading()) {
+    <app-dino-loader />
+  } @else if (profile.error()) {
+    <app-empty-state icon="error" [heading]="'user.notFound' | t" />
+  } @else if (profile.hasValue()) {
+    <header class="head">
+      <app-avatar [name]="profile.value().displayName" [imageUrl]="profile.value().avatarUrl" [size]="72" />
+      <h1 class="name">{{ profile.value().displayName }}</h1>
+    </header>
+  }
+}
+
+@if (own() || profile.hasValue()) {
+  @if (latest.error() || latest.value()) {
+    <section class="section" aria-labelledby="latest-title">
+      <h2 id="latest-title">{{ 'user.latest' | t }}</h2>
+      @if (latest.value(); as prediction) {
+        <app-prediction-result [prediction]="prediction" />
+      } @else {
+        <div class="card placeholder">
+          <app-empty-state icon="error" [heading]="'user.latestError' | t">
+            <button class="btn btn-secondary" type="button" (click)="latest.reload()">{{ 'common.retry' | t }}</button>
+          </app-empty-state>
+        </div>
+      }
+    </section>
+  }
+
+  <section class="section" aria-labelledby="history-title">
+    <h2 id="history-title">{{ 'user.history' | t }}</h2>
+    <app-prediction-history [label]="'user.history' | t" [userId]="id()" [own]="own()" />
+  </section>
+}
+
+@if (own()) {
+  <div class="account-actions">
+    <button class="btn btn-secondary" type="button" (click)="logOut()">{{ 'user.logout' | t }}</button>
+    <button class="btn btn-danger" type="button" (click)="deleteAccount()">{{ 'user.delete' | t }}</button>
+  </div>
+}

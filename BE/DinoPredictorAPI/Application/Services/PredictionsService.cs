@@ -10,7 +10,8 @@ public sealed class PredictionsService(
     IImagePreprocessor preprocessor,
     IDinoClassifier classifier,
     ICamRenderer сamRenderer,
-    IImageStorage storage
+    IImageStorage storage,
+    ICurrentUser currentUser
 ) : IPredictionsService
 {
     private const int MaxFileNameLength = 255;
@@ -19,7 +20,9 @@ public sealed class PredictionsService(
         nameof(PredictionSummaryDto.CreatedAt),
         nameof(PredictionSummaryDto.Probability),
         nameof(PredictionSummaryDto.DinoType),
-        nameof(DinoTypeDto.Name)
+        nameof(PredictionSummaryDto.User),
+        nameof(DinoTypeDto.Name),
+        nameof(UserDto.DisplayName)
     );
 
     public Task<PageDto<PredictionSummaryDto>> GetSummaries(
@@ -62,6 +65,7 @@ public sealed class PredictionsService(
             OriginalFileName = fileName[..Math.Min(fileName.Length, MaxFileNameLength)],
             ModelVersion = classifier.ModelVersion,
             ProcessingMs = (int)stopwatch.ElapsedMilliseconds,
+            UserId = currentUser.Id,
             PredictHistoryResults = await ToResultAsync(classification.Candidates, ct),
         };
 

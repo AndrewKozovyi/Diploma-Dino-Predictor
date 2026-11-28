@@ -11,4 +11,6 @@ public sealed class PredictionSummaryDto
     public DinoTypeDto DinoType { get; init; } = null!;
 
     public decimal Probability { get; init; }
+
+    public UserDto? User { get; init; }
 }

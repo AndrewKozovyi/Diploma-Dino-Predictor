@@ -1,0 +1,17 @@
+@if (user(); as user) {
+  <a
+    class="user user-link"
+    [routerLink]="['/users', user.id]"
+    (click)="$event.stopPropagation()"
+    (keydown.enter)="$event.stopPropagation()"
+    (keydown.space)="$event.stopPropagation()"
+  >
+    <app-avatar [name]="user.displayName" [imageUrl]="user.avatarUrl" [size]="24" />
+    <span class="name">{{ user.displayName }}</span>
+  </a>
+} @else {
+  <span class="user user-guest">
+    <app-avatar [name]="'user.guest' | t" [size]="24" />
+    <span class="name">{{ 'user.guest' | t }}</span>
+  </span>
+}

@@ -25,6 +25,7 @@ export class PredictionDetailsDialog {
   private readonly i18n = inject(I18nService);
   private readonly predictions = inject(PredictionsService);
 
+  protected readonly withUser = this.data.withUser;
   protected readonly prediction = rxResource({
     params: () => this.i18n.language(),
     stream: () => this.predictions.getById(this.data.predictionId),

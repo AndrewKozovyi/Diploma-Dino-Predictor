@@ -1,0 +1,37 @@
+<section class="card editor" aria-labelledby="profile-title">
+  <h2 id="profile-title">{{ 'user.profile' | t }}</h2>
+
+  <div class="avatar-block">
+    <app-avatar [name]="user().displayName" [imageUrl]="user().avatarUrl" [size]="120" />
+    <div class="avatar-actions">
+      <label class="btn btn-secondary" [class.btn-disabled]="pending()">
+        {{ 'user.changeAvatar' | t }}
+        <input
+          #file
+          class="visually-hidden"
+          type="file"
+          [accept]="avatarTypes"
+          [disabled]="pending()"
+          (change)="pickAvatar(file)"
+        />
+      </label>
+      @if (user().avatarUrl) {
+        <button class="btn btn-secondary" type="button" [disabled]="pending()" (click)="removeAvatar()">
+          {{ 'user.removeAvatar' | t }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <app-schema-form
+    class="profile-form"
+    [form]="form"
+    [schema]="schema"
+    [submitDisabled]="pending() || !form.dirty"
+    (save)="save()"
+  >
+    <button actionsEnd class="link" type="button" (click)="openPassword()">
+      {{ (user().hasPassword ? 'user.changePassword' : 'user.setPassword') | t }}
+    </button>
+  </app-schema-form>
+</section>

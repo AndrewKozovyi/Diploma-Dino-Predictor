@@ -9,8 +9,6 @@ public interface IPredictionsController
         ODataQueryOptions<PredictionSummaryDto> query,
         CancellationToken ct
     );
-
     Task<PredictionDetailsDto> GetById(Guid id, CancellationToken ct);
-
     Task<ActionResult<PredictionDetailsDto>> Create(IFormFile image, CancellationToken ct);
 }

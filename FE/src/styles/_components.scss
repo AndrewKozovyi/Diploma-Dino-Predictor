@@ -65,6 +65,15 @@
   }
 }
 
+.btn-danger {
+  background: var(--color-danger);
+  color: var(--color-on-accent);
+
+  &:hover:not(:disabled) {
+    background: var(--color-danger-bar);
+  }
+}
+
 .btn-icon {
   display: inline-flex;
   padding: var(--space-1);

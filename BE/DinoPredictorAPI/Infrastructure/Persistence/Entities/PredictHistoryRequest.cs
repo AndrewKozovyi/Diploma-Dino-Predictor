@@ -19,5 +19,9 @@ public partial class PredictHistoryRequest
 
     public int ProcessingMs { get; set; }
 
+    public Guid? UserId { get; set; }
+
     public virtual ICollection<PredictHistoryResult> PredictHistoryResults { get; set; } = new List<PredictHistoryResult>();
+
+    public virtual User? User { get; set; }
 }

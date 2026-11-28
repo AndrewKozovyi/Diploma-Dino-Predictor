@@ -1,0 +1,53 @@
+@use 'styles/mixins';
+
+.editor {
+  display: grid;
+  grid-template-areas:
+    'title'
+    'avatar'
+    'form';
+  gap: var(--space-5);
+
+  @include mixins.respond-to(md) {
+    grid-template-areas:
+      'title title'
+      'form avatar';
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    column-gap: var(--space-6);
+  }
+
+  h2 {
+    grid-area: title;
+  }
+}
+
+.avatar-block {
+  display: grid;
+  grid-area: avatar;
+  align-content: start;
+  justify-items: center;
+  gap: var(--space-4);
+
+  @include mixins.respond-to(md) {
+    padding-left: var(--space-6);
+    border-left: 1px solid var(--color-border);
+  }
+}
+
+.avatar-actions {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.btn-disabled {
+  @include mixins.disabled;
+}
+
+.btn:has(input:focus-visible) {
+  @include mixins.focus-ring;
+}
+
+.profile-form {
+  grid-area: form;
+}

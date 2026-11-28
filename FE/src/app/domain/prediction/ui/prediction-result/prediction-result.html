@@ -1,0 +1,13 @@
+<article class="card result">
+  <app-prediction-images
+    class="reveal"
+    style="--order: 0"
+    [imageUrl]="prediction().imageUrl"
+    [camImageUrl]="prediction().camImageUrl"
+  />
+  <app-prediction-overview class="reveal" style="--order: 1" [candidates]="prediction().candidates" />
+  <footer class="result-footer reveal" style="--order: 2">
+    <app-prediction-meta [prediction]="prediction()" />
+    <ng-content />
+  </footer>
+</article>

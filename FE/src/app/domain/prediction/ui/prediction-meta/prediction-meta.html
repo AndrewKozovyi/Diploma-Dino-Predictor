@@ -1,4 +1,10 @@
 <dl class="meta">
+  @if (withUser()) {
+    <div>
+      <dt>{{ 'prediction.columns.user' | t }}</dt>
+      <dd><app-user-link [user]="prediction().user" /></dd>
+    </div>
+  }
   <div>
     <dt>{{ 'prediction.file' | t }}</dt>
     <dd class="file">{{ prediction().originalFileName }}</dd>

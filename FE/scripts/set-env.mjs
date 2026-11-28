@@ -25,6 +25,7 @@ const readVariable = (name, allowed) => {
 const environment = {
   apiUrl: readVariable('API_URL'),
   defaultLanguage: readVariable('DEFAULT_LANGUAGE', ['uk', 'en']),
+  googleClientId: process.env.GOOGLE_CLIENT_ID ?? '',
 };
 
 const source = `import type { AppEnvironment } from '../app/interfaces/core/app-environment';

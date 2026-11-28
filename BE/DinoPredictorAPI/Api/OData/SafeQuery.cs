@@ -23,7 +23,7 @@ public static class SafeQuery
                 | AllowedQueryOptions.OrderBy
                 | AllowedQueryOptions.Top
                 | AllowedQueryOptions.Skip,
-            AllowedFunctions = AllowedFunctions.None,
+            AllowedFunctions = AllowedFunctions.Contains,
             AllowedArithmeticOperators = AllowedArithmeticOperators.None,
             AllowedLogicalOperators =
                 AllowedLogicalOperators.And

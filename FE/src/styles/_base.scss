@@ -50,6 +50,12 @@ a:not([class]),
   @include mixins.link;
 }
 
+button.link {
+  padding-inline: 0;
+  border: 0;
+  cursor: pointer;
+}
+
 img,
 svg {
   display: block;

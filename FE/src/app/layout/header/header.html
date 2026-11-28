@@ -30,9 +30,37 @@
         <app-icon name="close" />
       </button>
     </div>
+    @if (session.user(); as user) {
+      <a
+        class="drawer-account"
+        routerLinkActive="drawer-account-active"
+        ariaCurrentWhenActive="page"
+        [routerLink]="['/users', user.id]"
+        (click)="closeDrawer()"
+      >
+        <app-avatar [name]="user.displayName" [imageUrl]="user.avatarUrl" [size]="40" />
+        <span class="drawer-account-name">{{ user.displayName }}</span>
+      </a>
+    }
     <nav class="drawer-links" [attr.aria-label]="'nav.label' | t">
       <ng-container *ngTemplateOutlet="links" />
     </nav>
+    @if (session.resolved()) {
+      <div class="drawer-footer">
+        @if (session.user()) {
+          <button class="btn btn-secondary" type="button" (click)="logOut()">{{ 'user.logout' | t }}</button>
+        } @else {
+          <a
+            class="btn btn-primary"
+            routerLink="/login"
+            [queryParams]="{ returnUrl: router.url }"
+            (click)="closeDrawer()"
+          >
+            {{ 'nav.login' | t }}
+          </a>
+        }
+      </div>
+    }
   </div>
 </ng-template>
 
@@ -49,6 +77,22 @@
         </nav>
       }
       <app-language-switcher />
+      @if (session.user(); as user) {
+        @if (!mobile()) {
+          <a
+            class="account"
+            [routerLink]="['/users', user.id]"
+            [attr.aria-label]="'nav.account' | t: { name: user.displayName }"
+            [title]="user.displayName"
+          >
+            <app-avatar [name]="user.displayName" [imageUrl]="user.avatarUrl" [size]="36" />
+          </a>
+        }
+      } @else if (session.resolved()) {
+        <a class="btn btn-primary login" routerLink="/login" [queryParams]="{ returnUrl: router.url }">
+          {{ 'nav.login' | t }}
+        </a>
+      }
       @if (mobile()) {
         <button
           class="btn-icon"

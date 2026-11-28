@@ -1,0 +1,19 @@
+.crop {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.cropper {
+  max-height: 60vh;
+}
+
+.loader {
+  justify-self: center;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}

@@ -8,8 +8,6 @@ public interface IPredictionsService
         ODataQueryOptions<PredictionSummaryDto> query,
         CancellationToken ct
     );
-
     Task<PredictionDetailsDto> GetByIdAsync(Guid id, CancellationToken ct);
-
     Task<PredictionDetailsDto> CreateAsync(IFormFile image, CancellationToken ct);
 }

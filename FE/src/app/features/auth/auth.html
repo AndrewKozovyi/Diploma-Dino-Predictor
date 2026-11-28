@@ -1,0 +1,30 @@
+<section class="card auth" aria-labelledby="auth-title">
+  <h1 id="auth-title">{{ (currentMode() === 'login' ? 'auth.login.title' : 'auth.signup.title') | t }}</h1>
+
+  @if (currentMode() === 'login') {
+    <app-schema-form [form]="loginForm" [schema]="loginSchema" [submitDisabled]="pending()" (save)="logIn()" />
+  } @else {
+    <app-schema-form [form]="signupForm" [schema]="signupSchema" [submitDisabled]="pending()" (save)="signUp()" />
+  }
+
+  @if (googleEnabled) {
+    <p class="divider">
+      <span>{{ 'auth.or' | t }}</span>
+    </p>
+    <app-google-sign-in (credential)="google($event)" />
+  }
+
+  <p class="switch">
+    @if (currentMode() === 'login') {
+      {{ 'auth.noAccount' | t }}
+      <a class="link" routerLink="." [queryParams]="{ mode: 'signup' }" queryParamsHandling="merge" replaceUrl>
+        {{ 'auth.signup.submit' | t }}
+      </a>
+    } @else {
+      {{ 'auth.haveAccount' | t }}
+      <a class="link" routerLink="." [queryParams]="{ mode: null }" queryParamsHandling="merge" replaceUrl>
+        {{ 'auth.login.submit' | t }}
+      </a>
+    }
+  </p>
+</section>

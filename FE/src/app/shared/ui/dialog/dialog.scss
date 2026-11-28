@@ -17,6 +17,18 @@
   }
 }
 
+:host(.compact) {
+  width: calc(100vw - var(--space-6));
+  height: auto;
+  max-height: calc(100dvh - var(--space-6));
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-overlay);
+
+  @include mixins.respond-to(sm) {
+    width: min(26rem, calc(100vw - var(--space-6)));
+  }
+}
+
 .dialog-header {
   display: flex;
   align-items: center;

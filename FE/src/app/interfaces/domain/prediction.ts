@@ -1,4 +1,5 @@
 import type { Sort } from '../core/sort';
+import type { UserSummary } from './user';
 
 export interface DinoType {
   code: string;
@@ -17,6 +18,7 @@ export interface PredictionSummary {
   originalFileName: string;
   dinoType: DinoType;
   probability: number;
+  user: UserSummary | null;
 }
 
 export interface PredictionDetails {
@@ -27,6 +29,7 @@ export interface PredictionDetails {
   camImageUrl: string | null;
   modelVersion: string;
   processingMs: number;
+  user: UserSummary | null;
   candidates: PredictionCandidate[];
 }
 
@@ -34,6 +37,8 @@ export interface PredictionQuery {
   top?: number;
   skip?: number;
   dinoTypeCode?: string;
+  userId?: string;
+  userName?: string;
   from?: string;
   to?: string;
   sort?: Sort;
@@ -41,4 +46,5 @@ export interface PredictionQuery {
 
 export interface PredictionDialogData {
   predictionId: string;
+  withUser: boolean;
 }

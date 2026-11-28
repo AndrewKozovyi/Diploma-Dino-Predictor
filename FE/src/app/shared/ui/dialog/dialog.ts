@@ -9,12 +9,14 @@ export const DIALOG_TITLE_ID = 'dialog-title';
 @Component({
   selector: 'app-dialog',
   imports: [Icon, TranslatePipe],
+  host: { '[class.compact]': "size() === 'compact'" },
   templateUrl: './dialog.html',
   styleUrl: './dialog.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Dialog {
   readonly heading = input.required<string>();
+  readonly size = input<'default' | 'compact'>('default');
 
   protected readonly titleId = DIALOG_TITLE_ID;
   protected readonly ref = inject(DialogRef);

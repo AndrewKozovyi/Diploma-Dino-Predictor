@@ -1,7 +1,10 @@
 var builder = WebApplication.CreateBuilder(args);
 
 builder.AddUploadLimits();
-builder.Services.AddControllers().AddODataApi();
+builder
+    .Services.AddControllers()
+    .AddJsonOptions(options => options.JsonSerializerOptions.AllowOutOfOrderMetadataProperties = true)
+    .AddODataApi();
 builder.Services.AddOpenApi();
 builder.Services.AddPersistence(builder.Configuration, builder.Environment);
 builder.Services.AddInference();
@@ -11,11 +14,13 @@ builder.Services.AddFrontendCors(builder.Configuration);
 builder.Services.AddImageStorage();
 builder.Services.AddScoped<IPredictionsService, PredictionsService>();
 builder.Services.AddScoped<IDinoTypesService, DinoTypesService>();
+builder.Services.AddAccounts(builder.Configuration);
 
 var app = builder.Build();
 
 app.UseCors();
 app.UseExceptionHandler();
+app.UseAccount();
 app.MapControllers();
 app.MigrateDatabase();
 

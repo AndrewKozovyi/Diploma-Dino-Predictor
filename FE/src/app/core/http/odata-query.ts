@@ -2,7 +2,7 @@ import { HttpParams } from '@angular/common/http';
 
 import type { Sort } from '../../interfaces/core/sort';
 
-export type ODataOperator = 'eq' | 'gt' | 'ge' | 'lt' | 'le';
+export type ODataOperator = 'eq' | 'gt' | 'ge' | 'lt' | 'le' | 'contains';
 export type ODataValue = string | number | boolean | Date;
 
 const formatValue = (value: ODataValue): string => {
@@ -27,7 +27,19 @@ export class ODataQuery {
 
   filter(field: string, operator: ODataOperator, value?: ODataValue): this {
     if (value !== undefined && value !== '') {
-      this.filters.push(`${field} ${operator} ${formatValue(value)}`);
+      this.filters.push(
+        operator === 'contains'
+          ? `contains(${field},${formatValue(value)})`
+          : `${field} ${operator} ${formatValue(value)}`,
+      );
+    }
+
+    return this;
+  }
+
+  filterId(field: string, id?: string): this {
+    if (id) {
+      this.filters.push(`${field} eq ${encodeURIComponent(id)}`);
     }
 
     return this;

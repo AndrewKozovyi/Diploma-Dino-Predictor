@@ -31,6 +31,12 @@ public sealed partial class GlobalExceptionHandler(
                 Detail = exception.Message,
                 Extensions = { ["code"] = PredictionNotFoundException.Code },
             },
+            AccountException account => new ProblemDetails
+            {
+                Status = account.Error.Status,
+                Title = account.Error.Message,
+                Extensions = { ["code"] = account.Error.Code },
+            },
             ODataException => new ProblemDetails
             {
                 Status = StatusCodes.Status400BadRequest,

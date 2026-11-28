@@ -1,0 +1,37 @@
+@use 'styles/mixins';
+
+:host {
+  display: flex;
+  min-width: 0;
+}
+
+.user {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.user-guest {
+  color: var(--color-text-muted);
+}
+
+.user-link {
+  text-decoration: none;
+
+  .name {
+    @include mixins.link;
+  }
+
+  &:hover .name,
+  &:focus-visible .name {
+    background-size: 100% 2px;
+  }
+}
+
+.name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

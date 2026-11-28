@@ -4,7 +4,7 @@
     <div class="details">
       <app-prediction-images [imageUrl]="details.imageUrl" [camImageUrl]="details.camImageUrl" />
       <app-prediction-overview [candidates]="details.candidates" />
-      <app-prediction-meta class="meta" [prediction]="details" />
+      <app-prediction-meta class="meta" [prediction]="details" [withUser]="withUser" />
     </div>
   } @else if (prediction.error()) {
     <app-empty-state icon="error" [heading]="'prediction.loadError' | t">

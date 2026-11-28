@@ -18,12 +18,23 @@ export class PredictionsService {
     return this.api.create(body);
   }
 
-  getAll({ top, skip, dinoTypeCode, from, to, sort }: PredictionQuery): Observable<Page<PredictionSummary>> {
+  getAll({
+    top,
+    skip,
+    dinoTypeCode,
+    userId,
+    userName,
+    from,
+    to,
+    sort,
+  }: PredictionQuery): Observable<Page<PredictionSummary>> {
     const params = new ODataQuery()
       .top(top)
       .skip(skip)
       .orderBy(sort)
       .filter('DinoType/Code', 'eq', dinoTypeCode)
+      .filterId('User/Id', userId)
+      .filter('User/DisplayName', 'contains', userName?.trim())
       .filter('CreatedAt', 'ge', from && startOfLocalDay(from))
       .filter('CreatedAt', 'lt', to && startOfLocalDay(to, 1))
       .toParams();

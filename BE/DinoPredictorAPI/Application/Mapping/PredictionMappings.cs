@@ -11,6 +11,15 @@ public static class PredictionMappings
             CreatedAt = x.Request.CreatedAt,
             OriginalFileName = x.Request.OriginalFileName,
             Probability = x.Probability,
+            User =
+                x.Request.User == null
+                    ? null
+                    : new UserDto
+                    {
+                        Id = x.Request.User.Id,
+                        DisplayName = x.Request.User.DisplayName,
+                        AvatarUrl = x.Request.User.AvatarUrl,
+                    },
             DinoType = new DinoTypeDto
             {
                 Code = x.DinoType.Code,
@@ -35,6 +44,15 @@ public static class PredictionMappings
             CamImageUrl = x.CamImagePublicId == null ? null : storage.GetUrl(x.CamImagePublicId),
             ModelVersion = x.ModelVersion,
             ProcessingMs = x.ProcessingMs,
+            User =
+                x.User == null
+                    ? null
+                    : new UserDto
+                    {
+                        Id = x.User.Id,
+                        DisplayName = x.User.DisplayName,
+                        AvatarUrl = x.User.AvatarUrl,
+                    },
             Candidates = x
                 .PredictHistoryResults.OrderBy(r => r.Rank)
                 .Select(r => new PredictionCandidateDto

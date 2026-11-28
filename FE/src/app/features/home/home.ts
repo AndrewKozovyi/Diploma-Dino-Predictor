@@ -2,15 +2,16 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { rxResource } from '@angular/core/rxjs-interop';
 
 import { I18nService } from '../../core/i18n/i18n.service';
+import { LocalFormatService } from '../../core/i18n/local-format.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { PredictionsService } from '../../domain/prediction/data-access/predictions.service';
+import { predictionsGrid } from '../../domain/prediction/ui/prediction-history/prediction-history.schema';
 import type { PredictionSummary } from '../../interfaces/domain/prediction';
 import { DataGrid } from '../../shared/ui/data-grid/data-grid';
 import { DinoLoader } from '../../shared/ui/dino-loader/dino-loader';
 import { EmptyState } from '../../shared/ui/empty-state/empty-state';
 import { HomeSteps } from './components/home-steps/home-steps';
 import { HomeUpload } from './components/home-upload/home-upload';
-import { injectLastPredictionsGrid } from './home.schema';
 
 const RECENT_COUNT = 10;
 
@@ -26,7 +27,7 @@ export class Home {
   private readonly i18n = inject(I18nService);
 
   protected readonly recentCount = RECENT_COUNT;
-  protected readonly recentGrid = injectLastPredictionsGrid();
+  protected readonly recentGrid = predictionsGrid(inject(LocalFormatService));
   protected readonly recent = rxResource({
     params: () => this.i18n.language(),
     stream: () => this.predictions.getAll({ top: RECENT_COUNT }),

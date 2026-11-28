@@ -1,0 +1,8 @@
+<app-dialog size="compact" [heading]="'user.deleteTitle' | t">
+  <app-schema-form [form]="form" [schema]="schema" [submitDisabled]="pending()" (save)="confirm()">
+    <p formStart>{{ 'user.deleteWarning' | t }}</p>
+    <button actionsStart class="btn btn-secondary" type="button" (click)="ref.close()">
+      {{ 'common.cancel' | t }}
+    </button>
+  </app-schema-form>
+</app-dialog>

@@ -1,0 +1,35 @@
+<form class="form" novalidate [formGroup]="form()" (ngSubmit)="submit()">
+  <ng-content select="[formStart]" />
+  @for (field of schema().fields; track field.name) {
+    @let id = schema().id + '-' + field.name;
+    @let message = messageKey(field);
+    <div class="field">
+      <label [for]="id">{{ field.labelKey | t }}</label>
+      <input
+        [id]="id"
+        [type]="field.type"
+        [formControlName]="field.name"
+        [attr.autocomplete]="field.autocomplete"
+        [attr.required]="required(field) ? '' : null"
+        [attr.aria-invalid]="invalid(field)"
+        [attr.aria-describedby]="message ? id + '-message' : null"
+      />
+      @if (message) {
+        <p [id]="id + '-message'" [class]="invalid(field) ? 'error-text' : 'hint'">{{ message | t }}</p>
+      }
+    </div>
+  }
+  <div [class]="'actions actions-' + schema().actions">
+    <ng-content select="[actionsStart]" />
+    <button
+      type="submit"
+      class="btn"
+      [class.btn-primary]="schema().submitVariant !== 'danger'"
+      [class.btn-danger]="schema().submitVariant === 'danger'"
+      [disabled]="submitDisabled()"
+    >
+      {{ schema().submitKey | t }}
+    </button>
+    <ng-content select="[actionsEnd]" />
+  </div>
+</form>

@@ -2,9 +2,11 @@ import type { DialogRef } from '@angular/cdk/dialog';
 import { Overlay } from '@angular/cdk/overlay';
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, effect, inject, signal, type TemplateRef } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import { SessionService } from '../../domain/user/data-access/session.service';
+import { Avatar } from '../../shared/ui/avatar/avatar';
 import { DialogService } from '../../shared/ui/dialog/dialog.service';
 import { Icon } from '../../shared/ui/icon/icon';
 import { mediaQuery } from '../../shared/utils/media-query';
@@ -15,7 +17,7 @@ const DRAWER_TITLE_ID = 'drawer-title';
 
 @Component({
   selector: 'app-header',
-  imports: [Icon, LanguageSwitcher, NgTemplateOutlet, RouterLink, RouterLinkActive, TranslatePipe],
+  imports: [Avatar, Icon, LanguageSwitcher, NgTemplateOutlet, RouterLink, RouterLinkActive, TranslatePipe],
   templateUrl: './header.html',
   styleUrl: './header.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -25,6 +27,8 @@ export class Header {
   private readonly overlay = inject(Overlay);
   private drawerRef: DialogRef | null = null;
 
+  protected readonly session = inject(SessionService);
+  protected readonly router = inject(Router);
   protected readonly mobile = mediaQuery(MOBILE_QUERY);
   protected readonly drawerClosing = signal(false);
   protected readonly drawerTitleId = DRAWER_TITLE_ID;
@@ -60,6 +64,11 @@ export class Header {
     if (this.drawerRef) {
       this.drawerClosing.set(true);
     }
+  }
+
+  protected logOut(): void {
+    this.closeDrawer();
+    this.session.logout().subscribe({ error: () => undefined });
   }
 
   protected finishClosing(): void {

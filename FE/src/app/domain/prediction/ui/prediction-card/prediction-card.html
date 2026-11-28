@@ -4,5 +4,10 @@
     <time class="hint" [attr.datetime]="prediction().createdAt">{{ prediction().createdAt | localDate }}</time>
   </div>
   <app-confidence-meter [value]="prediction().probability" />
-  <p class="hint file">{{ prediction().originalFileName }}</p>
+  <div class="foot">
+    @if (withUser()) {
+      <app-user-link [user]="prediction().user" />
+    }
+    <p class="hint file">{{ prediction().originalFileName }}</p>
+  </div>
 </article>

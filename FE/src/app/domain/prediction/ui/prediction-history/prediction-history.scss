@@ -1,0 +1,38 @@
+@use 'styles/mixins';
+@use 'styles/variables';
+
+:host {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.filters {
+  display: grid;
+  align-items: end;
+  gap: var(--space-3);
+
+  @include mixins.respond-to(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mixins.respond-to(md) {
+    grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)) auto;
+  }
+}
+
+.filters-with-user {
+  @include mixins.respond-to(md) {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)) auto;
+  }
+}
+
+.results {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.results-loading app-data-grid {
+  opacity: 0.6;
+  transition: opacity variables.$duration-base ease-out;
+  pointer-events: none;
+}

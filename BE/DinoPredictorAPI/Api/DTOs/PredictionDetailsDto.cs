@@ -16,6 +16,8 @@ public sealed class PredictionDetailsDto
 
     public int ProcessingMs { get; init; }
 
+    public UserDto? User { get; init; }
+
     /// <summary>Top-5, sorted by rank; the first one is the predicted species.</summary>
     public IReadOnlyList<PredictionCandidateDto> Candidates { get; init; } = [];
 }

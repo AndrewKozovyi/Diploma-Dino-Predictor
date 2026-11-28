@@ -5,9 +5,7 @@ import { filter, finalize, map, skip, switchMap } from 'rxjs';
 import { I18nService } from '../../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 import { PredictionsService } from '../../../../domain/prediction/data-access/predictions.service';
-import { PredictionImages } from '../../../../domain/prediction/ui/prediction-images/prediction-images';
-import { PredictionMeta } from '../../../../domain/prediction/ui/prediction-meta/prediction-meta';
-import { PredictionOverview } from '../../../../domain/prediction/ui/prediction-overview/prediction-overview';
+import { PredictionResult } from '../../../../domain/prediction/ui/prediction-result/prediction-result';
 import type { PredictionDetails } from '../../../../interfaces/domain/prediction';
 import { DinoLoader } from '../../../../shared/ui/dino-loader/dino-loader';
 import { FileDrop } from '../../../../shared/ui/file-drop/file-drop';
@@ -15,7 +13,7 @@ import { Icon } from '../../../../shared/ui/icon/icon';
 
 @Component({
   selector: 'app-home-upload',
-  imports: [DinoLoader, FileDrop, Icon, PredictionImages, PredictionMeta, PredictionOverview, TranslatePipe],
+  imports: [DinoLoader, FileDrop, Icon, PredictionResult, TranslatePipe],
   templateUrl: './home-upload.html',
   styleUrl: './home-upload.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
