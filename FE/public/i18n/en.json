@@ -7,6 +7,7 @@
   "auth.fields.displayNameOptional": "Name (optional)",
   "auth.fields.email": "Email",
   "auth.fields.password": "Password",
+  "auth.googlePending": "Signing in with Google…",
   "auth.googleUnavailable": "Could not load Google sign-in.",
   "auth.haveAccount": "Already have an account?",
   "auth.hints.displayName": "Others will see it. It does not have to be unique.",

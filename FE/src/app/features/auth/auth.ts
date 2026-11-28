@@ -10,6 +10,7 @@ import { emailValidators, optionalDisplayNameValidators, passwordValidators } fr
 import { SessionService } from '../../domain/user/data-access/session.service';
 import { GoogleSignIn } from '../../domain/user/ui/google-sign-in/google-sign-in';
 import type { CurrentUser } from '../../interfaces/domain/user';
+import { DinoLoader } from '../../shared/ui/dino-loader/dino-loader';
 import { SchemaForm } from '../../shared/ui/schema-form/schema-form';
 import { LOGIN_FORM, SIGNUP_FORM } from './auth.schema';
 
@@ -19,7 +20,7 @@ const safeReturnUrl = (url: string | undefined): string => (url?.startsWith('/')
 
 @Component({
   selector: 'app-auth',
-  imports: [GoogleSignIn, RouterLink, SchemaForm, TranslatePipe],
+  imports: [DinoLoader, GoogleSignIn, RouterLink, SchemaForm, TranslatePipe],
   templateUrl: './auth.html',
   styleUrl: './auth.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -38,6 +39,7 @@ export class Auth {
   protected readonly loginSchema = LOGIN_FORM;
   protected readonly signupSchema = SIGNUP_FORM;
   protected readonly pending = signal(false);
+  protected readonly googlePending = signal(false);
 
   protected readonly loginForm = this.form.group({
     email: ['', emailValidators],
@@ -66,7 +68,14 @@ export class Auth {
   }
 
   protected google(credential: string): void {
-    this.submit(() => this.session.login({ loginType: 'google', credential }));
+    if (this.pending()) {
+      return;
+    }
+
+    this.googlePending.set(true);
+    this.submit(() =>
+      this.session.login({ loginType: 'google', credential }).pipe(finalize(() => this.googlePending.set(false))),
+    );
   }
 
   private submit(request: () => Observable<CurrentUser>): void {

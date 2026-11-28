@@ -7,6 +7,7 @@
   "auth.fields.displayNameOptional": "Ім’я (необов’язково)",
   "auth.fields.email": "Пошта",
   "auth.fields.password": "Пароль",
+  "auth.googlePending": "Входимо через Google…",
   "auth.googleUnavailable": "Не вдалося завантажити вхід через Google.",
   "auth.haveAccount": "Вже є акаунт?",
   "auth.hints.displayName": "Його бачитимуть інші. Не обов’язково унікальне.",

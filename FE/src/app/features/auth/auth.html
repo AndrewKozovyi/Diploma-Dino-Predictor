@@ -11,7 +11,10 @@
     <p class="divider">
       <span>{{ 'auth.or' | t }}</span>
     </p>
-    <app-google-sign-in (credential)="google($event)" />
+    @if (googlePending()) {
+      <app-dino-loader [label]="'auth.googlePending' | t" />
+    }
+    <app-google-sign-in [class.google-hidden]="googlePending()" (credential)="google($event)" />
   }
 
   <p class="switch">
