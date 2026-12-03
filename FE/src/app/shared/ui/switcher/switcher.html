@@ -1,4 +1,10 @@
-<div class="switcher" role="radiogroup" [attr.aria-label]="label()" [style.--active-index]="activeIndex()">
+<div
+  class="switcher"
+  role="radiogroup"
+  [attr.aria-label]="label()"
+  [style.--count]="options().length"
+  [style.--active-index]="activeIndex()"
+>
   <span class="thumb" aria-hidden="true"></span>
   @for (option of options(); track $index; let index = $index) {
     <button
@@ -6,14 +12,20 @@
       class="option"
       type="button"
       role="radio"
+      [class.option-icon]="option.icon"
       [class.option-active]="index === activeIndex()"
       [attr.aria-checked]="index === activeIndex()"
       [attr.tabindex]="index === activeIndex() ? 0 : -1"
-      [attr.title]="option.title"
-      [attr.aria-label]="option.title"
+      [attr.title]="option.title ?? (option.icon ? option.label : null)"
+      [attr.aria-label]="option.title ?? (option.icon ? option.label : null)"
+      (click)="choose(index)"
       (keydown)="onKeydown($event)"
     >
-      {{ option.label }}
+      @if (option.icon; as icon) {
+        <app-icon [name]="icon" [size]="18" />
+      } @else {
+        {{ option.label }}
+      }
     </button>
   }
 </div>

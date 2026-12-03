@@ -4,7 +4,7 @@ export interface GoogleCredentialResponse {
 
 export interface GoogleButtonOptions {
   type: 'icon';
-  theme: 'outline' | 'filled_blue';
+  theme: 'outline' | 'filled_black';
   size: 'large';
   shape: 'circle';
   locale: string;

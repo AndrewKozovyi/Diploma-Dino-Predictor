@@ -16,7 +16,8 @@ import { LOGIN_FORM, SIGNUP_FORM } from './auth.schema';
 
 type AuthMode = 'login' | 'signup';
 
-const safeReturnUrl = (url: string | undefined): string => (url?.startsWith('/') && !url.startsWith('//') ? url : '/');
+const safeReturnUrl = (url: string | undefined): string =>
+  url?.startsWith('/') && !url.startsWith('//') && !/^\/login(?:[/?#]|$)/.test(url) ? url : '/';
 
 @Component({
   selector: 'app-auth',

@@ -14,6 +14,7 @@ import {
 import { APP_CONFIG } from '../../../../core/config/app-config';
 import { I18nService } from '../../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
+import { ThemeService } from '../../../../core/theme/theme.service';
 import { loadScript } from '../../../../shared/utils/load-script';
 
 const SCRIPT_URL = 'https://accounts.google.com/gsi/client';
@@ -30,6 +31,7 @@ export class GoogleSignIn {
 
   private readonly clientId = inject(APP_CONFIG).googleClientId;
   private readonly i18n = inject(I18nService);
+  private readonly theme = inject(ThemeService);
   private readonly button = viewChild.required<ElementRef<HTMLElement>>('button');
   private readonly ready = signal(false);
   private destroyed = false;
@@ -58,12 +60,13 @@ export class GoogleSignIn {
 
     effect(() => {
       const locale = this.i18n.language();
+      const theme = this.theme.theme() === 'dark' ? 'filled_black' : 'outline';
 
       if (this.ready()) {
         this.button().nativeElement.replaceChildren();
         window.google?.accounts.id.renderButton(this.button().nativeElement, {
           type: 'icon',
-          theme: 'outline',
+          theme,
           size: 'large',
           shape: 'circle',
           locale,

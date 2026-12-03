@@ -63,6 +63,7 @@ lists the runner-up candidates and highlights the parts of the photo it relied o
   - every filter, page and sort lives in the URL, so a view can be bookmarked or shared;
   - click a row to open the full details in a dialog (`?prediction=<id>`), closable with Esc or the Back button.
 - **Two languages**, Ukrainian and English. Dinosaur names are translated on the server.
+- **Light and dark themes.** On wide screens a button in the header switches between them, signed in or not; its sun or moon icon shows the theme in use. The full choice (system, light, dark) is in the side menu on phones and on your own profile page. The choice is saved in the browser, and "system" follows the OS setting.
 - **Responsive.** Tables turn into cards on phones, and the navigation folds into a side menu.
 - **Accessible.** Keyboard navigation, focus management in dialogs, `aria-sort` on sortable columns, live regions for result counts, respect for `prefers-reduced-motion`.
 
@@ -154,7 +155,7 @@ The research part of the diploma, where the model was trained and evaluated, liv
 ├── DB/                       SQL migration scripts, applied in timestamp order
 ├── ML/                       ONNX model, labels, CAM weights, model description
 ├── FE/                       Angular application
-│   ├── public/               static files, translations (i18n/*.json), logo
+│   ├── public/               static files, translations (i18n/*.json), logos for both themes
 │   ├── scripts/              environment and SVG sprite generators
 │   └── src/app/
 │       ├── core/             HTTP interceptors, OData query builder, i18n, notifications, scroll handling
@@ -178,11 +179,11 @@ The app is split into layers, and ESLint enforces the direction of imports:
 features  →  domain  →  shared  →  core
 ```
 
-- **core** knows nothing about the app's domain: HTTP interceptors (API base URL, `Accept-Language`, error toasts), the OData query builder and i18n.
+- **core** knows nothing about the app's domain: HTTP interceptors (API base URL, `Accept-Language`, error toasts), the OData query builder, i18n and the theme. Colors are CSS custom properties with a second set under `[data-theme='dark']`; a small inline script in `index.html` sets the theme before Angular starts, so the page doesn't flash.
 - **shared** holds generic UI. The **data grid** is described in TypeScript: each column declares a header, a width, a text value or a component, and an optional sort key. The grid renders itself, switches to cards below 600 px, and has built-in server-side pagination and sorting. **Forms** work the same way: a schema lists the fields (type, label, autocomplete, hint and error texts), and one component renders them with validation messages and the accessibility attributes.
 - **domain** is split into a transport-only `*Api` class and a `*Service` that builds requests (OData parameters, `FormData`), so HTTP code never contains business logic.
 - **features** are lazy-loaded pages. Page state such as filters, page number, sort order and the open dialog is read from the URL through component input binding, so Back and Forward work as expected.
-- **Session.** The tokens never reach JavaScript: they live in `HttpOnly` cookies. On start the app asks `/api/auth/refresh` who is signed in. When a request fails with `auth.sessionExpired`, an interceptor refreshes the session once and repeats the request.
+- **Session.** The tokens never reach JavaScript: they live in `HttpOnly` cookies. On start the app asks `/api/auth/refresh` who is signed in. When a request fails with `auth.sessionExpired`, an interceptor refreshes the session once and repeats the request. After signing in, the app goes back to the page in `returnUrl` (only same-site paths, never the login page itself).
 
 ### Backend
 

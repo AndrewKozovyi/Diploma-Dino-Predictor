@@ -10,7 +10,7 @@ $duration: 250ms;
 .switcher {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(var(--count, 2), 1fr);
   padding: $padding;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
@@ -28,7 +28,7 @@ $duration: 250ms;
   position: absolute;
   inset-block: $padding;
   left: $padding;
-  width: calc(50% - #{$padding});
+  width: calc((100% - #{2 * $padding}) / var(--count, 2));
   border-radius: calc(var(--radius-sm) - #{$padding});
   background: var(--color-accent);
   box-shadow: var(--shadow-card);
@@ -54,6 +54,14 @@ $duration: 250ms;
   &:hover:not(.option-active) {
     color: var(--color-text);
   }
+}
+
+.option-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  padding-inline: var(--space-2);
 }
 
 .option-active {

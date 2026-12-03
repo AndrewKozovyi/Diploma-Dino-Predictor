@@ -4,11 +4,11 @@ import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input, 
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import type { Sort } from '../../../interfaces/core/sort';
 import type { GridCell, GridColumn, GridComponentCell, GridRow } from '../../../interfaces/shared/grid';
+import { below } from '../../utils/breakpoints';
 import { mediaQuery } from '../../utils/media-query';
 import { Icon } from '../icon/icon';
 import { GridPagination } from './grid-pagination/grid-pagination';
 
-const CARDS_QUERY = '(width < 600px)';
 const DEFAULT_WIDTH = '1fr';
 const DEFAULT_PAGE_SIZES = [10, 25, 50];
 
@@ -40,7 +40,7 @@ export class DataGrid<T> {
   readonly selectable = input(false, { transform: booleanAttribute });
   readonly rowSelect = output<T>();
 
-  protected readonly cards = mediaQuery(CARDS_QUERY);
+  protected readonly cards = mediaQuery(below('sm'));
   protected readonly tracks = computed(() =>
     this.columns()
       .map((column) => column.width ?? DEFAULT_WIDTH)

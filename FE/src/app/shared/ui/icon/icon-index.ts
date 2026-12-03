@@ -14,7 +14,10 @@ export const ICONS = {
   image: 'icon-image',
   info: 'icon-info',
   menu: 'icon-menu',
+  monitor: 'icon-monitor',
+  moon: 'icon-moon',
   success: 'icon-success',
+  sun: 'icon-sun',
   upload: 'icon-upload',
   warning: 'icon-warning',
 } as const;

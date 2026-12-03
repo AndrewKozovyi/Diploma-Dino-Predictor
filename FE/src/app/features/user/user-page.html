@@ -2,6 +2,10 @@
   @if (own()) {
     <h1>{{ 'user.ownHeading' | t }}</h1>
     <app-profile-editor [user]="me" />
+    <section class="card appearance" aria-labelledby="theme-title">
+      <h2 id="theme-title">{{ 'theme.label' | t }}</h2>
+      <app-theme-switcher />
+    </section>
   }
 }
 

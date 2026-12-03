@@ -23,6 +23,7 @@ import { apiUrlInterceptor } from './core/http/api-url.interceptor';
 import { errorInterceptor } from './core/http/error.interceptor';
 import { provideI18n } from './core/i18n/provide-i18n';
 import { providePageScrolling } from './core/router/page-scrolling';
+import { ThemeService } from './core/theme/theme.service';
 import { provideDinoTypesApi } from './domain/dino-type/data-access/provide-dino-types-api';
 import { providePredictionsApi } from './domain/prediction/data-access/provide-predictions-api';
 import { provideUserApis } from './domain/user/data-access/provide-user-apis';
@@ -52,6 +53,7 @@ export const appConfig: ApplicationConfig = {
     provideDinoTypesApi(),
     provideUserApis(),
     provideAppInitializer(() => {
+      inject(ThemeService);
       inject(SessionService).refresh().subscribe();
     }),
   ],

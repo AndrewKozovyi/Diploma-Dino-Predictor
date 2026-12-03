@@ -45,6 +45,10 @@
     <nav class="drawer-links" [attr.aria-label]="'nav.label' | t">
       <ng-container *ngTemplateOutlet="links" />
     </nav>
+    <div class="drawer-theme">
+      <span>{{ 'theme.label' | t }}</span>
+      <app-theme-switcher />
+    </div>
     @if (session.resolved()) {
       <div class="drawer-footer">
         @if (session.user()) {
@@ -67,7 +71,7 @@
 <header class="header">
   <div class="header-inner">
     <a class="brand" routerLink="/">
-      <img src="logo-hatch-scan-animated.svg" alt="" width="40" height="40" />
+      <app-logo [size]="40" />
       <span class="brand-name">Dino Predictor</span>
     </a>
     <div class="header-actions">
@@ -77,6 +81,17 @@
         </nav>
       }
       <app-language-switcher />
+      @if (!mobile()) {
+        <button
+          class="btn-icon"
+          type="button"
+          [attr.aria-label]="themeToggle().label | t"
+          [title]="themeToggle().label | t"
+          (click)="theme.use(themeToggle().theme)"
+        >
+          <app-icon [name]="themeIcon()" />
+        </button>
+      }
       @if (session.user(); as user) {
         @if (!mobile()) {
           <a

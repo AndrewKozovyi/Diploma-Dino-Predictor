@@ -15,12 +15,22 @@ import { Avatar } from '../../shared/ui/avatar/avatar';
 import { DialogService } from '../../shared/ui/dialog/dialog.service';
 import { DinoLoader } from '../../shared/ui/dino-loader/dino-loader';
 import { EmptyState } from '../../shared/ui/empty-state/empty-state';
+import { ThemeSwitcher } from '../../shared/ui/theme-switcher/theme-switcher';
 import { DeleteAccountDialog } from './components/delete-account-dialog/delete-account-dialog';
 import { ProfileEditor } from './components/profile-editor/profile-editor';
 
 @Component({
   selector: 'app-user-page',
-  imports: [Avatar, DinoLoader, EmptyState, PredictionHistory, PredictionResult, ProfileEditor, TranslatePipe],
+  imports: [
+    Avatar,
+    DinoLoader,
+    EmptyState,
+    PredictionHistory,
+    PredictionResult,
+    ProfileEditor,
+    ThemeSwitcher,
+    TranslatePipe,
+  ],
   templateUrl: './user-page.html',
   styleUrl: './user-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

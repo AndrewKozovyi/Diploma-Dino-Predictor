@@ -10,6 +10,7 @@ import type { PredictionSummary } from '../../interfaces/domain/prediction';
 import { DataGrid } from '../../shared/ui/data-grid/data-grid';
 import { DinoLoader } from '../../shared/ui/dino-loader/dino-loader';
 import { EmptyState } from '../../shared/ui/empty-state/empty-state';
+import { Logo } from '../../shared/ui/logo/logo';
 import { HomeSteps } from './components/home-steps/home-steps';
 import { HomeUpload } from './components/home-upload/home-upload';
 
@@ -17,7 +18,7 @@ const RECENT_COUNT = 10;
 
 @Component({
   selector: 'app-home',
-  imports: [DataGrid, DinoLoader, EmptyState, HomeSteps, HomeUpload, TranslatePipe],
+  imports: [DataGrid, DinoLoader, EmptyState, HomeSteps, HomeUpload, Logo, TranslatePipe],
   templateUrl: './home.html',
   styleUrl: './home.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

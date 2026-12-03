@@ -159,9 +159,20 @@
   white-space: nowrap;
 }
 
+.drawer-theme {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
 .drawer-footer {
   display: grid;
-  margin-top: auto;
   padding: var(--space-3) 0;
   border-top: 1px solid var(--color-border);
 }
